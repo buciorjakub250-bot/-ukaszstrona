@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Łukasz Karacz – Sztuka przyciągania i zatrzymywania gwiazd</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --navy:#0A1A2F;
+    --gold:#C9A44C;
+    --light:#f5f6f8;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--light);
+    color:#222;
+    line-height:1.7;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: var(--navy);
+    color:white;
+    padding:45px 20px;
+    text-align:center;
+}
+
+.logo svg {
+    width:140px;
+    margin-bottom:20px;
+    animation:pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0% { transform:scale(1); filter:drop-shadow(0 0 8px rgba(201,164,76,.5)); }
+    50% { transform:scale(1.08); filter:drop-shadow(0 0 28px rgba(201,164,76,.9)); }
+    100% { transform:scale(1); filter:drop-shadow(0 0 8px rgba(201,164,76,.5)); }
+}
+
+header h1 { font-size:2.2rem; }
+header p { opacity:.9; }
+
+/* ===== SECTIONS ===== */
+section {
+    max-width:1100px;
+    margin:30px auto;
+    background:white;
+    padding:40px 25px;
+    border-radius:8px;
+}
+
+h2 { color:var(--navy); margin-bottom:15px; }
+
+/* ===== BUTTONS ===== */
+.btn {
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 22px;
+    background:var(--gold);
+    color:var(--navy);
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:5px;
+    transition:.3s;
+}
+.btn:hover { background:#b8943f; }
+
+/* ===== GAME ===== */
+#game {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+#game button {
+    background:var(--navy);
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:6px;
+    cursor:pointer;
+}
+#game button:hover {
+    background:var(--gold);
+    color:var(--navy);
+}
+
+/* ===== QUIZ ===== */
+.quiz button {
+    margin-top:10px;
+    width:100%;
+}
+
+/* ===== FORM ===== */
+form {
+    display:grid;
+    gap:15px;
+}
+input, textarea {
+    padding:12px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+button {
+    background:var(--navy);
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background:var(--navy);
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-size:14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+    header h1{font-size:1.7rem;}
+    section{padding:30px 20px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<svg viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="95" fill="#0A1A2F"/>
+<polygon points="100,25 120,80 180,80 130,115 150,170 100,135 50,170 70,115 20,80 80,80" fill="#C9A44C"/>
+<text x="100" y="120" text-anchor="middle" font-size="38" fill="white" font-weight="bold">ŁK</text>
+</svg>
+</div>
+<h1>Łukasz Karacz</h1>
+<p>Autor książki „Sztuka przyciągania i zatrzymywania gwiazd”</p>
+</header>
+
+<section>
+<h2>O książce</h2>
+<p>Praktyczny przewodnik dla liderów, którzy chcą przyciągać i utrzymywać najlepsze talenty.</p>
+<a class="btn" href="https://www.empik.com/sztuka-przyciagania-i-zatrzymywania-gwiazd-ebook-pdf-lukasz-karacz,p1590391350,ebooki-i-mp3-p" target="_blank">Kup na Empik</a>
+</section>
+
+<section>
+<h2>O mnie</h2>
+<p>Autor, praktyk biznesu i lider rozwoju ludzi oraz organizacji.</p>
+<a class="btn" href="https://www.linkedin.com/in/lukasz-karacz" target="_blank">LinkedIn</a>
+</section>
+
+<section>
+<h2>Mini-gra: Znajdź gwiazdę ⭐</h2>
+<p>Jedna z pięciu to ta właściwa.</p>
+<div id="game">
+<button onclick="guess(1)">⭐ 1</button>
+<button onclick="guess(2)">⭐ 2</button>
+<button onclick="guess(3)">⭐ 3</button>
+<button onclick="guess(4)">⭐ 4</button>
+<button onclick="guess(5)">⭐ 5</button>
+</div>
+<p id="gameResult" style="margin-top:15px;font-weight:bold;"></p>
+</section>
+
+<section class="quiz">
+<h2>Quiz Lidera</h2>
+<p id="quizQuestion"></p>
+<button class="btn" onclick="answer(1)">Tak</button>
+<button class="btn" onclick="answer(0)">Nie</button>
+<p id="quizResult" style="margin-top:15px;font-weight:bold;"></p>
+</section>
+
+<section>
+<h2>Hasztagi</h2>
+<p style="font-weight:bold;">
+#ŁukaszKaracz #SztukaPrzyciąganiaGwiazd #Leadership #Przywództwo  
+#EmployerBranding #ZarządzanieTalentami #Biznes #RozwójLiderów
+</p>
+</section>
+
+<section>
+<h2>Kontakt</h2>
+<form onsubmit="return sendForm()">
+<input id="name" placeholder="Imię i nazwisko">
+<input id="email" type="email" placeholder="Email">
+<textarea id="msg" rows="4" placeholder="Wiadomość"></textarea>
+<button>Wyślij</button>
+</form>
+</section>
+
+<footer>
+© 2026 Łukasz Karacz • Wszystkie prawa zastrzeżone
+</footer>
+
+<script>
+/* === GAME === */
+let star=Math.floor(Math.random()*5)+1;
+function guess(n){
+document.getElementById("gameResult").innerText=
+n===star?"🎉 Znalazłeś gwiazdę!":"❌ Spróbuj jeszcze raz";
+if(n===star) star=Math.floor(Math.random()*5)+1;
+}
+
+/* === QUIZ === */
+const questions=[
+"Czy inwestujesz czas w rozwój ludzi?",
+"Czy potrafisz doceniać najlepszych?",
+"Czy lider daje przykład?"
+];
+let q=0,score=0;
+
+function showQ(){
+document.getElementById("quizQuestion").innerText=questions[q];
+}
+showQ();
+
+function answer(v){
+score+=v; q++;
+if(q<questions.length) showQ();
+else document.getElementById("quizResult").innerText=
+"Twój wynik: "+score+"/3 – "+(score>1?"Masz potencjał lidera ⭐":"Czas przyciągnąć gwiazdy 🚀");
+}
+
+/* === FORM === */
+function sendForm(){
+alert("Formularz gotowy do podpięcia pod e-mail / backend");
+return false;
+}
+</script>
+
+</body>
+</html>
